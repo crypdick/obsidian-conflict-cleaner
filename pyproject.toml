@@ -1,0 +1,34 @@
+[project]
+name = "obsidian-conflict-cleaner"
+version = "0.1.0"
+description = "Detect Syncthing sync-conflict files in an Obsidian vault whose only divergence from the base file is a frontmatter timestamp, and delete them via the Obsidian CLI (trash, recoverable)."
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+obsidian-conflict-cleaner = "obsidian_conflict_cleaner.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
